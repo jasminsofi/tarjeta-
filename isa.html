@@ -41,6 +41,15 @@
       min-height: 100vh;
     }
 
+    body {
+  background-image: linear-gradient(rgba(10, 46, 36, 0.55), rgba(10, 46, 36, 0.55)), url('fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+
     /* Tipografías */
     .font-script { font-family: 'Alex Brush', cursive; }
     .font-serif-gold { font-family: 'Cinzel', serif; }
@@ -269,8 +278,8 @@
   </button>
 
   <!-- 1. PANTALLA DE BIENVENIDA / SOBRE INTERACTIVO -->
-  <div id="envelope-overlay">
-    <div class="envelope-box">
+  <div id="envelope-overlay" style="background-image: linear-gradient(rgba(10, 46, 36, 0.55), rgba(10, 46, 36, 0.55)), url('fondo2.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <div class="envelope-box" style="background: rgba(10, 46, 36, 0.65); backdrop-filter: blur(4px);">
       <div class="wax-seal">
         <i class="fa-solid fa-crown text-3xl text-[#062119]"></i>
       </div>
@@ -352,13 +361,13 @@
     <!-- 3. SECCIÓN DE PADRES Y PASES RESERVADOS -->
     <section class="ornate-card p-8 text-center reveal">
       <p class="font-serif-gold text-xs tracking-[0.25em] text-[#e8c96b] uppercase mb-3">
-        Con la bendición de Dios y el amor de mis padres
+        Con la bendición de Dios y el amor de mi familia
       </p>
 
       <div class="space-y-1 my-4">
-        <p id="parent-father" class="font-script text-3xl sm:text-4xl text-[#f6e29c]">Nombre del Papá</p>
-        <p class="font-serif-gold text-sm text-[#d4af37]">&amp;</p>
-        <p id="parent-mother" class="font-script text-3xl sm:text-4xl text-[#f6e29c]">Nombre de la Mamá</p>
+        <p id="parent-father" class="font-script text-3xl sm:text-4xl text-[#f6e29c]">nombre de la madre</p>
+        <p class="font-serif-gold text-sm text-[#d4af37]"></p>
+        <p id="parent-mother" class="font-script text-3xl sm:text-4xl text-[#f6e29c]"></p>
       </div>
 
       <div class="divider-lotus">
@@ -372,7 +381,7 @@
       <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#051c15]/80 border border-[#d4af37]/50">
         <i class="fa-solid fa-ticket text-[#e8c96b]"></i>
         <span class="font-serif-gold text-xs sm:text-sm tracking-widest text-[#f6e29c]">
-          Pases reservados: <strong id="reserved-passes">2</strong>
+          Pases reservados: <strong id="reserved-passes">4</strong>
         </span>
       </div>
     </section>
@@ -394,14 +403,14 @@
           <p id="event-year" class="font-serif-gold text-[11px] tracking-[0.2em] text-[#e8c96b]">2027</p>
         </div>
         <div class="text-left flex-1">
-          <p id="event-time" class="font-serif-gold text-sm sm:text-base tracking-widest text-[#f4efe1]">20:00 HS</p>
+          <p id="event-time" class="font-serif-gold text-sm sm:text-base tracking-widest text-[#f4efe1]">07:00 HS</p>
         </div>
       </div>
 
       <div class="mb-6">
         <i class="fa-solid fa-location-dot text-2xl text-[#d4af37] mb-2"></i>
-        <p id="event-venue" class="font-serif-gold text-lg text-[#f6e29c] tracking-wider uppercase">En Guariguara</p>
-        <p id="event-address" class="text-sm text-[#f4efe1]/80 mt-1">calle 3w#8N-265 La Vega de Sanroque </p>
+        <p id="event-venue" class="font-serif-gold text-lg text-[#f6e29c] tracking-wider uppercase"> Guatiguará Piedecuesta </p>
+        <p id="event-address" class="text-sm text-[#f4efe1]/80 mt-1">Sede Recreacional Guatiguará</p>
       </div>
 
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
@@ -463,7 +472,7 @@
         </p>
         <h3 class="font-script text-5xl gold-text">Confirma tu Asistencia</h3>
         <p class="text-xs text-[#f4efe1]/80 mt-2">
-          Por favor, confírmanos antes del <strong>1 de noviembre de 2027</strong>.
+          Por favor, confírmanos antes del <strong>20 de Enero de 2027</strong>.
         </p>
       </div>
 
@@ -501,7 +510,7 @@
 
         <div>
           <label for="guest-message" class="block text-xs font-serif-gold tracking-wider text-[#e8c96b] mb-1.5">
-            Mensaje para Valentina (opcional)
+            Mensaje para Isabella (opcional)
           </label>
           <textarea id="guest-message" rows="2" class="form-input resize-none" placeholder="Escribe un deseo especial..."></textarea>
         </div>
@@ -529,7 +538,7 @@
 
       <p class="font-script text-5xl text-[#f6e29c] mt-2">¡Te espero!</p>
       <p class="font-serif-gold text-xs tracking-[0.25em] text-[#e8c96b] uppercase mt-2" id="footer-name">
-        Valentina · Mis 15 Años
+        Isabella Narvaez Ayala · Mis 15 Años
       </p>
     </section>
 
@@ -541,23 +550,21 @@
     // Cambia aquí los datos de la invitación y se actualizarán automáticamente
     // =========================================================================
     const CONFIG = {
-      nombreQuinceanera: "Valentina",
-      papa: "Nombre del Papá",
-      mama: "Nombre de la Mamá",
-      pasesReservados: 2,
+      nombreQuinceanera: "Isabella Narvaez Ayala",
+      pasesReservados: 4,
       // Fecha del evento (Formato: YYYY-MM-DDTHH:MM:SS)
-      fechaISO: "2026-11-14T20:00:00",
+      fechaISO: "2027-01-30T07:00:00",
       diaSemana: "Sábado",
-      diaNumero: "14",
-      mes: "Noviembre",
-      anio: "2026",
-      horaTexto: "20:00 HS",
-      lugar: "Salón El Ensueño",
-      direccion: "Calle de los Cuentos 1234",
+      diaNumero: "30",
+      mes: "Enero",
+      anio: "2027",
+      horaTexto: "07.00 HS",
+      lugar: "Guatiguará Piedecuesta",
+      direccion: "Sede Recreacional Guatiguará",
       // Enlace real de Google Maps
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Salón+El+Ensueño+Calle+de+los+Cuentos+1234",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Guatiguará+Sede+Recreacional",
       // Número de WhatsApp con código de país (sin +, espacios ni guiones)
-      whatsappNumero: "573001234567"
+      whatsappNumero: "57 300 9508833"
     };
 
     // Cargar datos de CONFIG en la página
@@ -581,7 +588,7 @@
     const gcalDetails = encodeURIComponent(`¡Te espero para celebrar mis 15 años en una noche mágica!`);
     const gcalLocation = encodeURIComponent(`${CONFIG.lugar}, ${CONFIG.direccion}`);
     document.getElementById("calendar-link").href =
-      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${gcalTitle}&dates=20261114T200000/20261115T020000&details=${gcalDetails}&location=${gcalLocation}`;
+      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${gcalTitle}&dates=20270130T070000/20270130T090000&details=${gcalDetails}&location=${gcalLocation}`;
 
     // =========================================================================
     // 1. MÚSICA AMBIENTAL SUAVE (WEB AUDIO API - sin enlaces externos)
