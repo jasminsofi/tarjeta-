@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis 15 Años - Isabella Narvaez Ayala </title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --emerald-deep: #062119;
+      --emerald-mid: #0b3629;
+      --emerald-light: #134d3b;
+      --gold-light: #f6e29c;
+      --gold-main: #d4af37;
+      --gold-dark: #9c7a1f;
+      --lotus-lilac: #d8c2f0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, var(--emerald-light) 0%, var(--emerald-mid) 40%, var(--emerald-deep) 100%);
+      color: #f4efe1;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Tipografías */
+    .font-script { font-family: 'Alex Brush', cursive; }
+    .font-serif-gold { font-family: 'Cinzel', serif; }
+
+    /* Texto dorado metalizado */
+    .gold-text {
+      background: linear-gradient(135deg, #b88c24 0%, #f6e29c 35%, #d4af37 65%, #fff2c2 85%, #a67c1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Canvas de luciérnagas en el fondo */
+    #fireflies-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Marcos ornamentales dorados */
+    .ornate-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(11, 54, 41, 0.85) 0%, rgba(5, 28, 21, 0.92) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(212, 175, 55, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .ornate-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    /* Botón dorado brillante */
+    .btn-gold {
+      background: linear-gradient(135deg, #b88c24 0%, #e8c96b 45%, #d4af37 70%, #a67c1e 100%);
+      color: #062119;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline-gold {
+      background: rgba(6, 33, 25, 0.65);
+      border: 1.5px solid var(--gold-main);
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(212, 175, 55, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* Pantalla de bienvenida / Sobre interactivo */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at center, #0e4031 0%, #051c15 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      background: linear-gradient(155deg, #0d3d2e 0%, #062119 100%);
+      border: 2px solid var(--gold-main);
+      border-radius: 24px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 175, 55, 0.18);
+    }
+
+    .wax-seal {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f9e8a8 0%, #d4af37 45%, #8f6b18 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.7);
+      animation: pulse-gold 2.6s infinite ease-in-out;
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 12px 35px rgba(246, 226, 156, 0.65); }
+    }
+
+    /* Animaciones suaves al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Separador ornamental con flor de loto */
+    .divider-lotus {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 1.25rem auto;
+      max-width: 240px;
+    }
+
+    .divider-lotus::before,
+    .divider-lotus::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+    }
+
+    /* Cajas del contador regresivo */
+    .countdown-box {
+      background: rgba(5, 25, 19, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 0.75rem 0.5rem;
+      min-width: 68px;
+      box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.1);
+    }
+
+    /* Botón flotante de música */
+    #music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 40;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0e4031, #062119);
+      border: 1.5px solid var(--gold-main);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    #music-toggle:hover {
+      transform: scale(1.08);
+    }
+
+    /* Inputs estilizados */
+    .form-input {
+      width: 100%;
+      background: rgba(5, 26, 20, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      color: #f4efe1;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    .form-input::placeholder {
+      color: rgba(244, 239, 225, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas de luciérnagas animadas -->
+  <canvas id="fireflies-canvas"></canvas>
+
+  <!-- Botón flotante de música ambiental -->
+  <button id="music-toggle" title="Activar / Pausar música" aria-label="Controlar música ambiental">
+    <i class="fa-solid fa-music" id="music-icon"></i>
+  </button>
+
+  <!-- 1. PANTALLA DE BIENVENIDA / SOBRE INTERACTIVO -->
+  <div id="envelope-overlay">
+    <div class="envelope-box">
+      <div class="wax-seal">
+        <i class="fa-solid fa-crown text-3xl text-[#062119]"></i>
+      </div>
+      <p class="font-serif-gold text-xs tracking-[0.28em] text-[#e8c96b] uppercase mb-2">
+        Estás cordialmente invitado
+      </p>
+      <h1 class="font-script text-5xl sm:text-6xl gold-text mb-1">Mis 15 Años</h1>
+      <p class="font-serif-gold text-xl tracking-[0.2em] text-[#f4efe1] mb-4" id="cover-name">Isabella Narvaez Ayala</p>
+
+      <div class="divider-lotus">
+        <i class="fa-solid fa-spa text-[#d8c2f0] text-sm"></i>
+      </div>
+
+      <p class="text-xs text-[#f4efe1]/80 mb-6 italic">
+        “En una noche mágica bajo las estrellas y luciérnagas...”
+      </p>
+
+      <button id="open-invitation-btn" class="btn-gold px-8 py-3.5 text-sm inline-flex items-center gap-2 cursor-pointer">
+        <i class="fa-regular fa-envelope-open"></i>
+        <span>Abrir Invitación</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL (diseñado como tarjeta digital fluida / mobile-first) -->
+  <main class="relative z-10 max-w-md sm:max-w-lg mx-auto px-4 py-10 space-y-10">
+
+    <!-- 2. SECCIÓN PRINCIPAL (HERO) Y CONTADOR REGRESIVO -->
+    <section class="ornate-card p-8 sm:p-10 text-center reveal visible">
+      <!-- Corona decorativa SVG -->
+      <div class="flex justify-center mb-3">
+        <svg width="78" height="42" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 52L22 20L44 38L60 10L76 38L98 20L108 52H12Z" stroke="#d4af37" stroke-width="3" fill="rgba(212,175,55,0.18)" stroke-linejoin="round"/>
+          <circle cx="60" cy="8" r="4" fill="#f6e29c"/>
+          <circle cx="22" cy="18" r="3" fill="#f6e29c"/>
+          <circle cx="98" cy="18" r="3" fill="#f6e29c"/>
+          <path d="M16 58H104" stroke="#f6e29c" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="font-script text-6xl sm:text-7xl gold-text leading-tight">Mis 15 Años</h1>
+      <h2 id="hero-name" class="font-serif-gold text-3xl sm:text-4xl tracking-[0.22em] text-[#f6e29c] mt-1 font-bold uppercase">
+        Isabella Narvaez Ayala 
+      </h2>
+
+      <div class="divider-lotus">
+        <i class="fa-solid fa-spa text-[#d8c2f0]"></i>
+      </div>
+
+      <p class="text-sm sm:text-base text-[#f4efe1]/90 italic leading-relaxed max-w-xs mx-auto mb-6">
+        Te invito a celebrar mis quince años en una noche mágica llena de sueños, música y encanto.
+      </p>
+
+      <!-- Contador Regresivo -->
+      <p class="font-serif-gold text-[11px] tracking-[0.25em] text-[#e8c96b] uppercase mb-3">
+        Faltan para el gran día
+      </p>
+      <div class="grid grid-cols-4 gap-2 sm:gap-3" id="countdown">
+        <div class="countdown-box">
+          <div id="cd-days" class="font-serif-gold text-2xl sm:text-3xl font-bold text-[#f6e29c]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#f4efe1]/75 mt-1">Días</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cd-hours" class="font-serif-gold text-2xl sm:text-3xl font-bold text-[#f6e29c]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#f4efe1]/75 mt-1">Horas</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cd-minutes" class="font-serif-gold text-2xl sm:text-3xl font-bold text-[#f6e29c]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#f4efe1]/75 mt-1">Min</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cd-seconds" class="font-serif-gold text-2xl sm:text-3xl font-bold text-[#f6e29c]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#f4efe1]/75 mt-1">Seg</div>
+        </div>
+      </div>
+      <p id="countdown-finished" class="hidden font-script text-3xl text-[#f6e29c] mt-4">¡Hoy es la gran noche mágica!</p>
+    </section>
+
+    <!-- 3. SECCIÓN DE PADRES Y PASES RESERVADOS -->
+    <section class="ornate-card p-8 text-center reveal">
+      <p class="font-serif-gold text-xs tracking-[0.25em] text-[#e8c96b] uppercase mb-3">
+        Con la bendición de Dios y el amor de mis padres
+      </p>
+
+      <div class="space-y-1 my-4">
+        <p id="parent-father" class="font-script text-3xl sm:text-4xl text-[#f6e29c]">Nombre del Papá</p>
+        <p class="font-serif-gold text-sm text-[#d4af37]">&amp;</p>
+        <p id="parent-mother" class="font-script text-3xl sm:text-4xl text-[#f6e29c]">Nombre de la Mamá</p>
+      </div>
+
+      <div class="divider-lotus">
+        <i class="fa-solid fa-heart text-[#d8c2f0] text-xs"></i>
+      </div>
+
+      <p class="text-sm text-[#f4efe1]/85 leading-relaxed mb-5">
+        “Los sueños que nacen en el corazón se hacen realidad cuando los compartimos con las personas que más amamos.”
+      </p>
+
+      <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#051c15]/80 border border-[#d4af37]/50">
+        <i class="fa-solid fa-ticket text-[#e8c96b]"></i>
+        <span class="font-serif-gold text-xs sm:text-sm tracking-widest text-[#f6e29c]">
+          Pases reservados: <strong id="reserved-passes">2</strong>
+        </span>
+      </div>
+    </section>
+
+    <!-- 4. FECHA, HORA Y LUGAR -->
+    <section class="ornate-card p-8 text-center reveal">
+      <p class="font-serif-gold text-xs tracking-[0.25em] text-[#e8c96b] uppercase mb-2">
+        Cuándo y Dónde
+      </p>
+      <h3 class="font-script text-5xl gold-text mb-4">El Gran Día</h3>
+
+      <div class="flex items-center justify-center gap-4 border-y border-[#d4af37]/40 py-4 mb-5">
+        <div class="text-right flex-1">
+          <p id="event-weekday" class="font-serif-gold text-sm sm:text-base tracking-widest text-[#f4efe1] uppercase">Sábado</p>
+        </div>
+        <div class="px-4 border-x border-[#d4af37]/40">
+          <p id="event-month" class="font-serif-gold text-[11px] tracking-[0.2em] text-[#e8c96b] uppercase">Enero</p>
+          <p id="event-day" class="font-serif-gold text-4xl font-bold text-[#f6e29c] leading-none my-1">30</p>
+          <p id="event-year" class="font-serif-gold text-[11px] tracking-[0.2em] text-[#e8c96b]">2027</p>
+        </div>
+        <div class="text-left flex-1">
+          <p id="event-time" class="font-serif-gold text-sm sm:text-base tracking-widest text-[#f4efe1]">20:00 HS</p>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <i class="fa-solid fa-location-dot text-2xl text-[#d4af37] mb-2"></i>
+        <p id="event-venue" class="font-serif-gold text-lg text-[#f6e29c] tracking-wider uppercase">En Guariguara</p>
+        <p id="event-address" class="text-sm text-[#f4efe1]/80 mt-1">calle 3w#8N-265 La Vega de Sanroque </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold px-6 py-3 text-xs inline-flex items-center justify-center gap-2">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Ver Ubicación</span>
+        </a>
+        <a id="calendar-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold px-6 py-3 text-xs inline-flex items-center justify-center gap-2">
+          <i class="fa-regular fa-calendar-plus"></i>
+          <span>Agendar en Calendar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. CÓDIGO DE VESTIMENTA (DRESS CODE) -->
+    <section class="ornate-card p-8 text-center reveal">
+      <p class="font-serif-gold text-xs tracking-[0.25em] text-[#e8c96b] uppercase mb-2">
+        Dress Code
+      </p>
+      <div class="flex justify-center gap-6 text-4xl text-[#e8c96b] my-3">
+        <i class="fa-solid fa-user-tie"></i>
+        <i class="fa-solid fa-person-dress"></i>
+      </div>
+      <h3 class="font-script text-5xl gold-text mb-2">Vestimenta Gala</h3>
+      <p class="text-xs sm:text-sm text-[#f4efe1]/85 mb-5">
+        Sugerencia de paleta inspirada en la noche del pantano encantado:
+      </p>
+
+      <!-- Muestras de color elegantes -->
+      <div class="flex justify-center items-center gap-3 mb-5">
+        <div class="flex flex-col items-center gap-1">
+          <span class="w-9 h-9 rounded-full border border-[#f6e29c]/60 shadow-md" style="background:#d4af37;"></span>
+          <span class="text-[10px] text-[#f4efe1]/75">Dorado</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <span class="w-9 h-9 rounded-full border border-[#f6e29c]/60 shadow-md" style="background:#c3a6e8;"></span>
+          <span class="text-[10px] text-[#f4efe1]/75">Lila</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <span class="w-9 h-9 rounded-full border border-[#f6e29c]/60 shadow-md" style="background:#f3e5d8;"></span>
+          <span class="text-[10px] text-[#f4efe1]/75">Champagne</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <span class="w-9 h-9 rounded-full border border-[#f6e29c]/60 shadow-md" style="background:#1c2541;"></span>
+          <span class="text-[10px] text-[#f4efe1]/75">Azul Noche</span>
+        </div>
+      </div>
+
+      <p class="text-xs italic text-[#e8c96b] bg-[#051c15]/70 border border-[#d4af37]/30 rounded-xl px-4 py-2.5 inline-block">
+        <i class="fa-solid fa-star mr-1"></i> El color <strong>verde esmeralda</strong> está reservado únicamente para la quinceañera.
+      </p>
+    </section>
+
+    <!-- 6. CONFIRMACIÓN DE ASISTENCIA (RSVP) A WHATSAPP -->
+    <section class="ornate-card p-8 reveal">
+      <div class="text-center mb-5">
+        <p class="font-serif-gold text-xs tracking-[0.25em] text-[#e8c96b] uppercase mb-1">
+          R.S.V.P.
+        </p>
+        <h3 class="font-script text-5xl gold-text">Confirma tu Asistencia</h3>
+        <p class="text-xs text-[#f4efe1]/80 mt-2">
+          Por favor, confírmanos antes del <strong>1 de noviembre de 2027</strong>.
+        </p>
+      </div>
+
+      <form id="rsvp-form" class="space-y-4">
+        <div>
+          <label for="guest-name" class="block text-xs font-serif-gold tracking-wider text-[#e8c96b] mb-1.5">
+            Tu Nombre y Apellido *
+          </label>
+          <input type="text" id="guest-name" class="form-input" placeholder="Ej: Sofía Ramírez" required>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="guest-attendance" class="block text-xs font-serif-gold tracking-wider text-[#e8c96b] mb-1.5">
+              ¿Asistirás? *
+            </label>
+            <select id="guest-attendance" class="form-input">
+              <option value="Sí, ¡ahí estaré!">Sí, ¡ahí estaré!</option>
+              <option value="Lamentablemente no podré asistir">No podré asistir</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="guest-count" class="block text-xs font-serif-gold tracking-wider text-[#e8c96b] mb-1.5">
+              N° de Acompañantes
+            </label>
+            <select id="guest-count" class="form-input">
+              <option value="1 persona (solo yo)">1 persona</option>
+              <option value="2 personas">2 personas</option>
+              <option value="3 personas">3 personas</option>
+              <option value="4 personas">4 personas</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="guest-message" class="block text-xs font-serif-gold tracking-wider text-[#e8c96b] mb-1.5">
+            Mensaje para Valentina (opcional)
+          </label>
+          <textarea id="guest-message" rows="2" class="form-input resize-none" placeholder="Escribe un deseo especial..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-gold w-full py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Confirmar por WhatsApp</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 7. LLUVIA DE SOBRES / REGALOS -->
+    <section class="ornate-card p-8 text-center reveal">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#051c15]/80 border border-[#d4af37]/60 flex items-center justify-center shadow-lg">
+        <i class="fa-solid fa-envelope-open-text text-2xl text-[#e8c96b]"></i>
+      </div>
+      <h3 class="font-script text-5xl gold-text mb-3">Lluvia de Sobres</h3>
+      <p class="text-sm text-[#f4efe1]/85 leading-relaxed max-w-xs mx-auto mb-5">
+        Tu presencia en esta noche tan especial es mi mejor regalo. Si deseas obsequiarme un detalle, una contribución en sobre será recibida con mucho cariño y gratitud.
+      </p>
+
+      <div class="divider-lotus">
+        <i class="fa-solid fa-spa text-[#d8c2f0] text-sm"></i>
+      </div>
+
+      <p class="font-script text-5xl text-[#f6e29c] mt-2">¡Te espero!</p>
+      <p class="font-serif-gold text-xs tracking-[0.25em] text-[#e8c96b] uppercase mt-2" id="footer-name">
+        Valentina · Mis 15 Años
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN FÁCIL DE EDITAR
+    // Cambia aquí los datos de la invitación y se actualizarán automáticamente
+    // =========================================================================
+    const CONFIG = {
+      nombreQuinceanera: "Valentina",
+      papa: "Nombre del Papá",
+      mama: "Nombre de la Mamá",
+      pasesReservados: 2,
+      // Fecha del evento (Formato: YYYY-MM-DDTHH:MM:SS)
+      fechaISO: "2026-11-14T20:00:00",
+      diaSemana: "Sábado",
+      diaNumero: "14",
+      mes: "Noviembre",
+      anio: "2026",
+      horaTexto: "20:00 HS",
+      lugar: "Salón El Ensueño",
+      direccion: "Calle de los Cuentos 1234",
+      // Enlace real de Google Maps
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Salón+El+Ensueño+Calle+de+los+Cuentos+1234",
+      // Número de WhatsApp con código de país (sin +, espacios ni guiones)
+      whatsappNumero: "573001234567"
+    };
+
+    // Cargar datos de CONFIG en la página
+    document.getElementById("cover-name").textContent = CONFIG.nombreQuinceanera;
+    document.getElementById("hero-name").textContent = CONFIG.nombreQuinceanera;
+    document.getElementById("footer-name").textContent = `${CONFIG.nombreQuinceanera} · Mis 15 Años`;
+    document.getElementById("parent-father").textContent = CONFIG.papa;
+    document.getElementById("parent-mother").textContent = CONFIG.mama;
+    document.getElementById("reserved-passes").textContent = CONFIG.pasesReservados;
+    document.getElementById("event-weekday").textContent = CONFIG.diaSemana;
+    document.getElementById("event-day").textContent = CONFIG.diaNumero;
+    document.getElementById("event-month").textContent = CONFIG.mes;
+    document.getElementById("event-year").textContent = CONFIG.anio;
+    document.getElementById("event-time").textContent = CONFIG.horaTexto;
+    document.getElementById("event-venue").textContent = CONFIG.lugar;
+    document.getElementById("event-address").textContent = CONFIG.direccion;
+    document.getElementById("maps-link").href = CONFIG.googleMapsUrl;
+
+    // Generar enlace de Google Calendar
+    const gcalTitle = encodeURIComponent(`Mis 15 Años - ${CONFIG.nombreQuinceanera}`);
+    const gcalDetails = encodeURIComponent(`¡Te espero para celebrar mis 15 años en una noche mágica!`);
+    const gcalLocation = encodeURIComponent(`${CONFIG.lugar}, ${CONFIG.direccion}`);
+    document.getElementById("calendar-link").href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${gcalTitle}&dates=20261114T200000/20261115T020000&details=${gcalDetails}&location=${gcalLocation}`;
+
+    // =========================================================================
+    // 1. MÚSICA AMBIENTAL SUAVE (WEB AUDIO API - sin enlaces externos)
+    // =========================================================================
+    let audioCtx = null;
+    let isPlaying = false;
+    let musicInterval = null;
+
+    const musicToggle = document.getElementById("music-toggle");
+    const musicIcon = document.getElementById("music-icon");
+
+    // Notas de una melodía mágica y tranquila tipo caja de música (Do mayor / La menor)
+    const melodyNotes = [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33];
+    let noteIndex = 0;
+
+    function playChime(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.9);
+    }
+
+    function startMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      isPlaying = true;
+      musicIcon.className = "fa-solid fa-pause";
+      playChime(melodyNotes[noteIndex % melodyNotes.length]);
+      noteIndex++;
+      musicInterval = setInterval(() => {
+        playChime(melodyNotes[noteIndex % melodyNotes.length]);
+        noteIndex++;
+      }, 1100);
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      musicIcon.className = "fa-solid fa-music";
+      clearInterval(musicInterval);
+    }
+
+    musicToggle.addEventListener("click", () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // Botón "Abrir Invitación" del sobre
+    const envelopeOverlay = document.getElementById("envelope-overlay");
+    document.getElementById("open-invitation-btn").addEventListener("click", () => {
+      envelopeOverlay.classList.add("opened");
+      startMusic();
+    });
+
+    // =========================================================================
+    // 2. CONTADOR REGRESIVO EN TIEMPO REAL
+    // =========================================================================
+    const targetDate = new Date(CONFIG.fechaISO).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("countdown").classList.add("hidden");
+        document.getElementById("countdown-finished").classList.remove("hidden");
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // =========================================================================
+    // 3. CONFIRMACIÓN DE ASISTENCIA (RSVP) A WHATSAPP
+    // =========================================================================
+    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guest-name").value.trim();
+      const attendance = document.getElementById("guest-attendance").value;
+      const count = document.getElementById("guest-count").value;
+      const message = document.getElementById("guest-message").value.trim();
+
+      let text = `¡Hola! Soy *${name}*.\nConfirmo mi asistencia a los 15 años de ${CONFIG.nombreQuinceanera}:\n• Respuesta: *${attendance}*\n• Acompañantes: *${count}*`;
+      if (message) {
+        text += `\n• Mensaje: "${message}"`;
+      }
+
+      const url = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // =========================================================================
+    // 4. ANIMACIONES SUAVES AL HACER SCROLL (IntersectionObserver)
+    // =========================================================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // =========================================================================
+    // 5. LUCIÉRNAGAS MÁGICAS FLOTANDO EN CANVAS
+    // =========================================================================
+    const canvas = document.getElementById("fireflies-canvas");
+    const ctx = canvas.getContext("2d");
+    let fireflies = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createFireflies() {
+      fireflies = [];
+      const count = Math.min(45, Math.floor(window.innerWidth / 25) + 18);
+      for (let i = 0; i < count; i++) {
+        fireflies.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 1,
+          dx: (Math.random() - 0.5) * 0.45,
+          dy: (Math.random() - 0.5) * 0.45 - 0.1,
+          alpha: Math.random(),
+          da: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+        });
+      }
+    }
+
+    function animateFireflies() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of fireflies) {
+        f.x += f.dx;
+        f.y += f.dy;
+        f.alpha += f.da;
+
+        if (f.alpha <= 0.1 || f.alpha >= 1) f.da *= -1;
+        if (f.x < -10) f.x = canvas.width + 10;
+        if (f.x > canvas.width + 10) f.x = -10;
+        if (f.y < -10) f.y = canvas.height + 10;
+        if (f.y > canvas.height + 10) f.y = -10;
+
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4.5);
+        grad.addColorStop(0, `rgba(255, 238, 165, ${f.alpha})`);
+        grad.addColorStop(0.4, `rgba(212, 175, 55, ${f.alpha * 0.45})`);
+        grad.addColorStop(1, "rgba(212, 175, 55, 0)");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(animateFireflies);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      createFireflies();
+    });
+
+    resizeCanvas();
+    createFireflies();
+    animateFireflies();
+  </script>
+</body>
+</html>
